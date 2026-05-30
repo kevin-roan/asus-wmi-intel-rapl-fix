@@ -1,0 +1,4 @@
+# Re-apply raise-rapl whenever AC power supply state changes.
+# Covers the "booted on battery, plug AC in later" failure mode.
+SUBSYSTEM=="power_supply", ATTR{online}=="1", RUN+="/bin/systemctl --no-block restart raise-rapl.service"
+SUBSYSTEM=="power_supply", ATTR{online}=="0", RUN+="/bin/systemctl --no-block restart raise-rapl.service"

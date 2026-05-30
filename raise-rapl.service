@@ -1,0 +1,10 @@
+[Unit]
+Description=Raise Intel RAPL PL1/PL2 on AC
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/raise-rapl.sh
+
+[Install]
+WantedBy=multi-user.target
